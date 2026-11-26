@@ -87,7 +87,30 @@ while (again.ToLower() == "a")
             posMin = i;
         }
     }
+    int countMax = 0;
+    int countMin = 0;
+    string posMaxs = "";
+    string posMins = "";
 
+    //Počet maxima
+    for (int i = 0; i < n; i++)
+    {
+        if (myRandNumbs[i] == max)
+        {
+            countMax++;
+            posMaxs += i + ";";
+        }
+    }
+
+    //Počet minima
+    for (int i = 0; i < n; i++)
+    {
+        if (myRandNumbs[i] == min)
+        {
+            countMin++;
+            posMins += i + ";";
+        }
+    }
 
 
 
@@ -95,11 +118,63 @@ while (again.ToLower() == "a")
     Console.WriteLine("====================================");
     Console.WriteLine($"Maximum: {max}");
     Console.WriteLine($"Pozice prvního maxima: {posMax}");
+    Console.WriteLine($"Počet maximálních hodnot: {countMax}");
+    Console.WriteLine($"Pozice všech maximu: {posMaxs}");
+    Console.WriteLine();
     Console.WriteLine($"Minimum: {min}");
     Console.WriteLine($"Pozice prvního manima: {posMin}");
+    Console.WriteLine($"Počet minimálních hodnot: {countMin}");
+    Console.WriteLine($"Pozice všech minimu: {posMins}");
     Console.WriteLine("====================================");
     Console.WriteLine();
 
+
+    //Vykreslení přesýpacích hodin
+    if (max >= 3)
+    {
+        //Vnější cyklus řídi vykreslování jednotlivých rádků
+        for (int i = 0; i < max; i++)
+        {
+            int spaces = 0;//Proměna pro počet úvodních mezer v aktuálním řádku
+            int stars = 0;//Proměna pro počet hvězdiček v aktuálním řádku
+
+            if (i < max / 2)
+            {
+                //Horní polovina
+                //počet mezer je přímo úměrný proměne i
+                spaces = i;
+                //hvězdičky uvýbají o dv na kažem řádku
+                stars = max - (2 * i);
+            }
+            else
+            {
+                //Dolní polovina
+                spaces = max - 1 - i;
+                stars = max - (2 * spaces);
+            }
+
+            //Samostané vykreslení aktuálního řádku
+            //vykrelujeme mezery
+            for (int sp = 0; sp < spaces; sp++)
+            {
+                Console.Write(" ");
+            }
+            //vykreslujeme hvězdičky
+            Console.ForegroundColor = ConsoleColor.Blue;
+            for (int st = 0; st < stars; st++)
+            {
+                Console.Write("*");
+            }
+            //Přechod na další řádek, ale až potom, co vykreslíme potřebné znaky
+            Console.ResetColor();
+            Console.WriteLine();
+
+        }
+    }
+    else
+    {
+        Console.WriteLine("Maximum je menší než 3 => obrazec se nevykreslí!");
+    }
 
 
     // 6. Dotaz na opakování
