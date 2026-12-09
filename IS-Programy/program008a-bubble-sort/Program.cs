@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Diagnostics;
 
 string again = "a";
 
@@ -10,7 +11,7 @@ while (again.ToLower() == "a")
 {
     Console.Clear();
     Console.WriteLine("*************************************");
-    Console.WriteLine("***Generátor pseudonáhodných čísel***");
+    Console.WriteLine("***Generátor - řazení buble sort***");
     Console.WriteLine("*************************************");
     Console.WriteLine("******* ***Sofiia Dron ***************");
     Console.WriteLine("*************************************");
@@ -66,59 +67,71 @@ while (again.ToLower() == "a")
         Console.Write($"{myRandNumbs[i]}; ");
     }
 
-    //Kladná, zaporná, nula
-    int zeros = 0;
-    int negativeNumb = 0;
-    int positiveNumb = 0;
-    int evenNumbs = 0;
-    int oddNumbs = 0;
+    //===============================
+    // Serazení pole pomoci Buble sortu
+    //=================================
+
+    long numberCompare = 0; //Počet porovnaní  dvou prvku
+    long numberChange = 0; //Počet provedených výměn (prochazení prvků)
+
+    //Stopky pro změření reálného času řazení(můsime využit using System.Diagnostics;)
+    Stopwatch myStopwatch = new Stopwatch();
+    myStopwatch.Start();
+
+    Console.WriteLine();
+    Console.WriteLine("Provádím řazení pole pomocí Buble sort algoritmu...");
+    Console.WriteLine();
 
 
-    //Generování náhodných čísel a jejich uložení do pole
-    for (int i = 0; i < myRandNumbs.Length; i++)
+    //Vnější cylus: určuje očet pruchodů poolem (pro n prvků stačí n-1 průchodů)
+    for (int i = 0; i < n - 1; i++)
     {
-        // if (myRandNumbs[i] > 0)
-        // {
-        //     positiveNumb++;
-        // }
-        // if (myRandNumbs[i] < 0)
-        // {
-        //     negativeNumb++;
-        // }
-        // if (myRandNumbs[i] == 0)
-        // {
-        //     zeros++;
-        // }
+        //Vnitřní cyklus: porovnává sousední prvky a "nejvetší/nejmenší probulbává nakonec)
+        //Neprocházime již seřazené prvky ("-i")
 
-        //líp
-        if (myRandNumbs[i] < 0)
+        for (int j = 0; j < n - 1 - i; j++)
         {
-            negativeNumb++;
-        }
-        else if (myRandNumbs[i] > 0)
-            positiveNumb++;
-        else
-            zeros++;
+            numberCompare++;//Zpočitáme porovnání každých prvků;(Předtim to jen procházelo)
 
-        //sudá nebo lichá
-        if (myRandNumbs[i] % 2 == 0)
-        {
-            evenNumbs++;
+            // Pokud je levý prvek větší/menší než pravý, prohodíme je
+            if (myRandNumbs[j] > myRandNumbs[j + 1])
+            {
+                //Prohození hodnot promocí pomocné proměné (tzv. trojúhelníková výměna)
+                int tmp = myRandNumbs[j + 1];
+                myRandNumbs[j + 1] = myRandNumbs[j];
+                myRandNumbs[j] = tmp;
+                numberChange++;
+            }
         }
-        else
-        {
-            oddNumbs++;
-        }
+
 
     }
 
+    myStopwatch.Stop();
+
+
+
+
+
     Console.WriteLine();
     Console.WriteLine("====================================");
-    Console.WriteLine($"Počet záporných čísel: {negativeNumb}");
-    Console.WriteLine($"Počet kladných čísel: {positiveNumb}");
-    Console.WriteLine($"Počet nul: {zeros}");
-    Console.WriteLine($"Počet sudých čísel: {evenNumbs}");
-    Console.WriteLine($"Počet lichých čísel: {oddNumbs}");
+    Console.WriteLine("Serazená čísla pomocí algoritmu Buble sort");
+    for (int i = 0; i < n; i++)
+    {
+        Console.Write($"{myRandNumbs[i]}; ");
+    }
+    Console.WriteLine();
+    Console.WriteLine("====================================");
+    Console.WriteLine();
+
+
+    //Výpis seřazeného pole 
+    Console.WriteLine();
+    Console.WriteLine("====================================");
+    Console.WriteLine("Analýza algoritmu Buble sort");
+    Console.WriteLine($"Počet porovnání: {numberCompare}");
+    Console.WriteLine($"Počet výměn: {numberChange}");
+    Console.WriteLine($"Čas potřebný na seřazení: {myStopwatch.Elapsed}");
     Console.WriteLine("====================================");
     Console.WriteLine();
 
